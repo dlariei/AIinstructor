@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Driving Instructor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">Smart Driving Instructor</div>
+      <div class="status" id="status">Disconnected</div>
+    </header>
+
+    <main class="layout">
+      <section class="video-panel">
+        <div class="panel-header">
+          <div>
+            <div class="label">Live Video</div>
+            <div class="sub">WebRTC stream from Pi</div>
+          </div>
+          <button id="connectBtn" class="pill">Connect</button>
+        </div>
+        <video id="remoteVideo" playsinline autoplay muted></video>
+        <div class="callout">
+          Use the Connect button after setting signaling + ICE config in <code>app.js</code>.
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="card">
+          <div class="panel-header">
+            <div>
+              <div class="label">Tips</div>
+              <div class="sub">Driving guidance</div>
+            </div>
+          </div>
+          <ul class="tips" id="tipsList">
+            <li>Keep speed steady through turns.</li>
+            <li>Brake before the corner, not in it.</li>
+            <li>Look ahead; anticipate obstacles.</li>
+            <li>Use gentle steering corrections.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <div class="panel-header">
+            <div>
+              <div class="label">Telemetry</div>
+              <div class="sub">MQTT live data</div>
+            </div>
+            <div class="dot" id="mqttDot"></div>
+          </div>
+          <div class="telemetry" id="telemetry">
+            <div class="row"><span>Speed</span><span id="speed">--</span></div>
+            <div class="row"><span>Steering</span><span id="steering">--</span></div>
+            <div class="row"><span>Battery</span><span id="battery">--</span></div>
+            <div class="row"><span>Latency</span><span id="latency">--</span></div>
+          </div>
+          <div class="callout small">
+            Update MQTT host/topic in <code>app.js</code> and add your token.
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
